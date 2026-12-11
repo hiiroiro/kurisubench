@@ -1,0 +1,2 @@
+The code did not compile in MetaEditor (MQL5). The compiler errors are below. Return the complete corrected file, code only, in one code block. Do not change the specification.
+<paste the compiler errors here, unchanged>

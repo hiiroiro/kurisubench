@@ -1,0 +1,33 @@
+You are an expert MQL5 developer. Write one complete MetaTrader 5 Expert Advisor in MQL5 that follows the specification below exactly.
+
+[Output]
+- Return a single MQL5 source file named KurisuBench_EA.mq5.
+- Reply with the code only, in one code block. No explanation.
+
+[Trading rules]
+- Symbol: use the chart symbol (_Symbol). Timeframe: H1, regardless of the chart timeframe.
+- Indicators: two moving averages on H1 closes: fast MA period 10, slow MA period 30. Both simple (MODE_SMA), applied price PRICE_CLOSE.
+- Signal, evaluated only on closed H1 bars: when the fast MA crosses above the slow MA between the last two closed bars, that is a buy signal. When it crosses below, that is a sell signal.
+- On a buy signal, open a buy position if no position from this EA is open. On a sell signal, open a sell position if no position from this EA is open.
+- If a position from this EA is open in the opposite direction, close it first, then open the new position.
+- Never hold more than one position from this EA at a time.
+
+[Risk]
+- Every order must include a stop loss 500 points from the entry price and a take profit 1000 points from the entry price.
+- If the broker's minimum stop distance (SYMBOL_TRADE_STOPS_LEVEL) requires a larger distance, use that distance and log a message with Print.
+
+[Inputs]
+- InpLot = 0.01
+- InpFastPeriod = 10
+- InpSlowPeriod = 30
+- InpStopLossPoints = 500
+- InpTakeProfitPoints = 1000
+- InpMagic = 20261211
+Use these exact input names and default values.
+
+[Implementation]
+- Use CTrade from <Trade/Trade.mqh> and set the magic number on it.
+- Identify this EA's positions by magic number and symbol.
+- Check the return values of trade operations and log failures with Print.
+- Release indicator handles in OnDeinit.
+- The code must compile in MetaEditor with zero errors.
